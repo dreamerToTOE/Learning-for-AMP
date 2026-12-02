@@ -1,0 +1,50 @@
+{
+  "renderer": "Mesa llvmpipe (LLVM 15.0.7, 256 bits)",
+  "render_input": "Paired historical Newton and native MuJoCo R3 ordinary-D closed-loop output",
+  "native_trace_sha256": "ff777ecc0356c2253ff0c371b9394ed8b19056dc957cffc9ac5cdcb2b0af3643",
+  "source_motion": {
+    "name": "HOLD",
+    "authors": "RAI Institute and Boston Dynamics",
+    "source": "https://github.com/rai-opensource/hold/tree/f80b04d384d4ec8922c88deada878c88597a3cf9",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "use": "HOLD initializes the simulated policy episodes. Output adds overlays and view pairing."
+  },
+  "cases": [
+    {
+      "case": "46000_walk",
+      "terminal_both_engines": "TIME",
+      "control_steps_both_engines": 300,
+      "simulated_seconds_both_engines": 10.0,
+      "encoded_frames": 300,
+      "terminal_frame_hold_seconds": 0.0,
+      "video": {
+        "file": "46000_walk.mp4",
+        "bytes": 551354,
+        "sha256": "35076991115a6633356aadc4bfffdd2eb11f21fa8b807c8133cb61bca1a33051"
+      },
+      "timestamped_keyframes": {
+        "file": "46000_walk_frames.png",
+        "bytes": 278555,
+        "sha256": "3b9ba025fa9da0f7c323969c6b7f7f00b6fee7c1987e75ba1a38856c72e820a7"
+      }
+    },
+    {
+      "case": "46102_jog",
+      "terminal_both_engines": "FAIL",
+      "control_steps_both_engines": 15,
+      "simulated_seconds_both_engines": 0.5,
+      "encoded_frames": 60,
+      "terminal_frame_hold_seconds": 1.5,
+      "video": {
+        "file": "46102_jog.mp4",
+        "bytes": 54116,
+        "sha256": "6c1acb1ad829db71c143c2b08e033068b4390d03cc449e0617c0acfd7c5e22ed"
+      },
+      "timestamped_keyframes": {
+        "file": "46102_jog_frames.png",
+        "bytes": 261490,
+        "sha256": "b5e1183455fae3784072f6cff155e773ee2e319f37cd9a236b1d14886464ed18"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "robot_sha256": "adab92061ba6d5a7f6739bc1a86090ed6139955d63ecca3e5cba95c7988ef8e0",
+  "simulation_hz": 240,
+  "control_hz": 30,
+  "duration_s": 10,
+  "solver": {
+    "iterations": 100,
+    "ls_iterations": 50,
+    "impratio": 10
+  },
+  "key_bodies": ["left_ankle_roll_link", "right_ankle_roll_link", "head_link", "left_wrist_yaw_link", "right_wrist_yaw_link"],
+  "r2_allowed_contact_bodies": ["left_knee_link", "left_ankle_pitch_link", "left_ankle_roll_link",
+                                "right_knee_link", "right_ankle_pitch_link", "right_ankle_roll_link"],
+  "r2_disallowed_component_n": 0.1,
+  "r3_min_pelvis_height_m": 0.66,
+  "r3_max_pelvis_tilt_deg": 50,
+  "foot_contact_n": 5,
+  "flight_clearance_m": 0.01
+}

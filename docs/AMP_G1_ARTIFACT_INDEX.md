@@ -151,6 +151,10 @@ env -u PYTHONPATH -u PYTHONHOME XDG_CACHE_HOME="$out/cache" TORCH_COMPILE_DISABL
 )
 ```
 
+## R6
+
+两份独立 Actor 位于 `../r6/models/`。配对初态、原始轨迹及软件渲染保存在 `../r6/` 的相应子目录。两个导出和原始轨迹的大小、哈希及复跑入口见报告。公开仓库提供脚本、指标摘要和采用 HOLD 初态的代表录像。 [R6 工件与命令](../reports/R6_0_1_standalone_and_sim2sim.md#代表录像与本机工件) · [评估 JSON](../reports/r6_0_1_summary.json)
+
 ## 迁移与查验
 
 从 GitHub 可以恢复协议及已有的公开证据。需要在另一主机重跑时，先从本项目原机按对应权限恢复 checkpoint、资产和所需原始文件，保持相对路径或更新配置路径，再校验 SHA-256。以文件身份和许可为依据恢复，旧 run 同名文件也要验哈希。R7 恢复和新实验的初始状态协议见后续计划。 [二轮恢复入口](AMP_G1_FUTURE_PLAN.md#二轮恢复入口)

@@ -1,0 +1,12 @@
+{
+  "r2": {
+    "checkpoint": "artifacts/r2_g1_single_skill/frozen_walk_seed42_4194304/model_0000001023.pt",
+    "sha256": "81e0d7de6f62fd38eba67cf94357a2744bf42b2197e04ef8adce756dae973bc1",
+    "observation_size": 237
+  },
+  "r3": {
+    "checkpoint": "artifacts/r3_speed_amp/frozen_seed42_4194304/ordinary/model_0000001023.pt",
+    "sha256": "7e5e4deedf99116b752604c27522dbfde4c7cdee26bfb052ab347b4520a03314",
+    "observation_size": 238
+  }
+}

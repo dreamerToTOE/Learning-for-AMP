@@ -1,6 +1,6 @@
 # Project Status
 
-**2026-12-03 · R5 动作重定向和闭环探针已归档。** R5-1 在 CPU 上重定向了 CMU 步行与跑/慢跑并审计 HOLD。上游步行权重复测 2/2 跑满 10 秒，HOLD 走跑零样本探针 0/4 完成。正式训练门禁快照只余 2,383 MiB，低于要求的 5,500 MiB。第一轮 AMP 模型仍冻结，最终工程及简历核心项目待 R8 验收。 [离线质量](reports/R5_1_motion_retargeting.md) · [闭环与显存](reports/R5_2_3_motion_tracking.md)
+**2026-12-03 · R6-0 独立 Actor 导出与 R6-1 CPU Sim2Sim 已归档。** 两份 Actor 的离线动作误差均为 0 rad。原生 MuJoCo 闭环中，R2 步行 35/35 跑满 10 秒，横向漂移仍约 2.6 m。R3 两档速度指令各 10/12 跑满，两个慢跑初态仍跌倒。第一轮模型保持冻结，最终工程及简历核心项目待 R8 验收。 [R6 报告与录像](reports/R6_0_1_standalone_and_sim2sim.md)
 
 | 读者要找的内容 | 入口 |
 | --- | --- |
@@ -13,10 +13,13 @@
 | --- | --- |
 | 官方 Humanoid28 纯风格 AMP。40.96M 步、97/100 跑满约 10 秒 | 公平直立任务下的 PPO/AMP 性能对照及跨训练 seed |
 | G1 单技能 AMP。4.194M 步、100/100 个新参考相位持续步行 10 秒，平均前进 9.21 m、横向漂移 2.51 m | 低漂移及方向跟踪、未见源动作的可靠性 |
-| G1 初步速度指令。A/B 的 1.0 m/s 步行 25/32 和 24/32，条件 D 提高该种子高速响应 | 持续慢跑、双向完整切换、系统鲁棒性、Actor 独立推理和 Sim2Sim |
+| G1 初步速度指令。A/B 的 1.0 m/s 步行 25/32 和 24/32，条件 D 提高该种子高速响应 | 持续慢跑、双向完整切换、系统鲁棒性 |
+| R2 步行和 R3 普通 D 可用独立 Actor 在原生 MuJoCo 闭环推理 | 传感器状态估计、部署实时性、真机验证 |
 
 ## 主要实验状态
 
+- **R6-0 / COMPLETE，R6-1 / COMPLETE_WITH_LIMITATIONS。** 16,555 条真实闭环观测上原 Agent 与独立 Actor 逐元素一致。原生 MuJoCo 的 59 回合覆盖五个 R2 固定初态、30 个 R2 留出相位和 R3 的两档配对指令。 [配对评估、模型和视频](reports/R6_0_1_standalone_and_sim2sim.md)
+- **R5-1 已完成，R5-2/3 正式训练受显存门禁阻塞。** CPU 完成 CMU 重定向和 HOLD 质量审计。DeepMimic 上游步行复测 2/2 跑满 10 秒，HOLD 走跑零样本探针 0/4 完成。 [离线质量](reports/R5_1_motion_retargeting.md) · [闭环与显存](reports/R5_2_3_motion_tracking.md)
 - **R3 核心实验 / COMPLETE_WITH_LIMITATIONS，更新于 2026-11-25。** R3-2 普通判别器与 R3-3 条件判别器各完成 4.194M 步，末档均已冻结。1.0 m/s 指令下分别有 25/32、24/32 持续步行。两组在 1.9 m/s 指令下持续慢跑均为 0/32，两个切换方向均未完成双技能切换。条件判别器提高了高速指令响应。 [同预算对照和配对视频](reports/R3_speed_amp.md)
 - **R3-0 已完成，R3-1 `PARTIAL` 已冻结。** 原始混合 AMP 的 8.389M 末档 30/30 步行初态走满 10 秒。30 个慢跑初态中 21 个减速后走满，9 个跌倒，持续慢跑 0/30。 [基线报告](reports/R3_walk_jog_baseline.md)
 - **R2 / COMPLETE_WITH_LIMITATIONS。** 单技能 AMP 仿真行走通过基础验收。原始专家片段的来源和许可待核验，R3 可以使用来源和许可独立核实的数据。
@@ -121,7 +124,7 @@
 ## 下一步
 
 1. R5-1 已完成 CPU 质量审计。R5-2/R5-3 的正式单动作和双动作 DeepMimic PPO 等空闲显存达到 5,500 MiB 后再进行。先按锁定预算做单动作 smoke，再验证双动作走与慢跑的持续跟踪、足端接触及留出试次。 [复跑命令和预算](reports/R5_2_3_motion_tracking.md#解除显存阻塞后的最小预算)
-2. R6 补齐独立推理、Sim2Sim、DR、HIM/RMA 及部署基础。R1–R3 的训练和参数搜索已经关闭，冻结权重及失败记录作为后续参照。
+2. 从 R6-1 的相同初态和冻结策略开始 R6-2，有界测试摩擦、延迟等具体扰动。R6-3 先梳理 HIM/RMA 的历史适应机制，再按实测缺口选择验证。 [R6 路线](docs/ROADMAP.md#r6--鲁棒运控与部署)
 3. R7 在相关学习及基本复现就绪后，以冻结 R2/R3 基线恢复。预先冻结量化门槛，再由 R8 按实测判定是否作为简历核心项目。 [路线图](docs/ROADMAP.md#r7--amp-g1-第二轮综合完善)
 
 ## 阶段记录
@@ -135,7 +138,9 @@
 | R4 AMP 第一轮中期归档 | INTERIM_ARCHIVED | [第一轮总结](reports/FINAL_REPORT.md) · [逐文件证据](reports/amp_g1_archive/local_artifacts.json) |
 | R5-0 / R5-1 Motion Tracking 和动作重定向 | COMPLETE_WITH_LIMITATIONS | [上游与奖励校验](reports/R5_0_motion_tracking_entry.md) · [两条 CMU 完整试次及 HOLD 质量审计](reports/R5_1_motion_retargeting.md) |
 | R5-2 / R5-3 G1 单动作与多动作跟踪 | PARTIAL · BLOCKED_GPU_MEMORY | 两环境镜像闭环成功，四环境 HOLD 零样本失败，正式训练 0 步。 [实测与媒体](reports/R5_2_3_motion_tracking.md) |
-| R6 鲁棒运控与部署 | NOT_STARTED | [路线图](docs/ROADMAP.md) |
+| R6-0 Actor 独立推理 | COMPLETE | [接口与 CPU 校验](reports/R6_0_1_standalone_and_sim2sim.md) |
+| R6-1 原生 MuJoCo Sim2Sim | COMPLETE_WITH_LIMITATIONS | [59 回合配对评估](reports/r6_0_1_summary.json) |
+| R6-2 至 R6-4 鲁棒性、历史适应、真机 | NOT_STARTED | [路线图](docs/ROADMAP.md#r6--鲁棒运控与部署) |
 | R7 AMP-G1 第二轮综合完善 | WAITING_PREREQUISITES | [技术与恢复入口](docs/AMP_G1_FUTURE_PLAN.md#二轮恢复入口) |
 | R8 最终工程验收与求职材料 | NOT_STARTED | [验收表](docs/ROADMAP.md#r8--最终工程验收与求职材料) |
 
