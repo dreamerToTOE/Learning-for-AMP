@@ -35,3 +35,6 @@ videos/
 *.avi
 # Keep selected experiment media in report directories.
 !reports/**/media/*.mp4
+
+# macOS
+.DS_Store
