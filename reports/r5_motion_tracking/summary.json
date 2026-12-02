@@ -1,0 +1,736 @@
+{
+  "base_project_commit": "bc08f30dba55a89ee746a8e738ded1d24930136d",
+  "upstream_commit": "a2c41528c2a34b638611f6c618e4a59f0e151179",
+  "timezone": "Asia/Seoul",
+  "training_environment_steps": 0,
+  "r5_2_status": "PARTIAL",
+  "r5_3_training_status": "BLOCKED_GPU_MEMORY",
+  "training_gate_min_free_mib": 5500,
+  "training_gate_snapshot": {
+    "timestamp": "2026/12/03 00:12:16.655",
+    "index": "0",
+    "name": "NVIDIA GeForce RTX 3070",
+    "memory.total [MiB]": "8192 MiB",
+    "memory.used [MiB]": "5436 MiB",
+    "memory.free [MiB]": "2383 MiB",
+    "utilization.gpu [%]": "78 %",
+    "driver_version": "580.178.04"
+  },
+  "training_gate_external_load": "Isaac Sim and desktop",
+  "resource_runs": {
+    "mirror_walk": {
+      "environments": 2,
+      "wall_seconds": 90.15,
+      "exit_code": 124,
+      "start_free_mib": 2843,
+      "minimum_free_mib": 1962,
+      "peak_used_mib": 5857,
+      "gpu_samples": 181,
+      "startup_snapshot": {
+        "timestamp": "2026/12/03 00:07:50.613",
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 3070",
+        "memory.total [MiB]": "8192 MiB",
+        "memory.used [MiB]": "4975 MiB",
+        "memory.free [MiB]": "2843 MiB",
+        "utilization.gpu [%]": "100 %",
+        "driver_version": "580.178.04"
+      },
+      "classification": "wall_timeout_retained_retest_used"
+    },
+    "mirror_walk_retry": {
+      "environments": 2,
+      "wall_seconds": 25.29,
+      "exit_code": 0,
+      "start_free_mib": 2842,
+      "minimum_free_mib": 1858,
+      "peak_used_mib": 5961,
+      "gpu_samples": 51,
+      "startup_snapshot": {
+        "timestamp": "2026/12/03 00:09:42.075",
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 3070",
+        "memory.total [MiB]": "8192 MiB",
+        "memory.used [MiB]": "4977 MiB",
+        "memory.free [MiB]": "2842 MiB",
+        "utilization.gpu [%]": "100 %",
+        "driver_version": "580.178.04"
+      }
+    },
+    "hold_zero_shot": {
+      "environments": 4,
+      "wall_seconds": 14.97,
+      "exit_code": 0,
+      "start_free_mib": 2332,
+      "minimum_free_mib": 1877,
+      "peak_used_mib": 5941,
+      "gpu_samples": 30,
+      "startup_snapshot": {
+        "timestamp": "2026/12/03 00:11:05.800",
+        "index": "0",
+        "name": "NVIDIA GeForce RTX 3070",
+        "memory.total [MiB]": "8192 MiB",
+        "memory.used [MiB]": "5487 MiB",
+        "memory.free [MiB]": "2332 MiB",
+        "utilization.gpu [%]": "70 %",
+        "driver_version": "580.178.04"
+      }
+    }
+  },
+  "evaluation": {
+    "mirror_walk_retry": {
+      "dt": 0.03333333333333333,
+      "checkpoint_sha256": "5adec8cdbd90389f4aac981307a676a452e5cb478cab1ddddb27869e4cdaab4d",
+      "env_config": "deepmimic_g1_env.yaml",
+      "future_target_steps": [
+        1,
+        2,
+        3
+      ],
+      "global_root_tracking": true,
+      "joint_names": [
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ],
+      "key_body_names": [
+        "left_ankle_roll_link",
+        "right_ankle_roll_link",
+        "head_link",
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link"
+      ],
+      "step_error_columns": [
+        "root_position_m",
+        "root_rotation_rad",
+        "root_linear_velocity_m_s",
+        "root_angular_velocity_rad_s",
+        "joint_position_mae_rad",
+        "joint_velocity_mae_rad_s",
+        "key_body_world_position_m",
+        "key_body_relative_position_m",
+        "key_body_rotation_rad"
+      ],
+      "contact_n": 5.0,
+      "flight_clearance_m": 0.01,
+      "episodes": [
+        {
+          "seed": 43000,
+          "split": "mirror_reference",
+          "skill": "walk",
+          "motion_id": 0,
+          "phase_s": 0.07290019094944,
+          "motion_length_s": 1.033333420753479,
+          "motion": "g1_walk.pkl",
+          "initial_observation_sha256": "747c8f0809b7f80565fa8afd7cb7264f4070e0762d0df8ca39ce8c86dc1969c3",
+          "id": "0",
+          "steps": 300,
+          "duration_s": 10.0,
+          "terminal": "TIME",
+          "completed": true,
+          "physical_fall": false,
+          "terminal_forbidden_contact": false,
+          "flight_frames": 0,
+          "flight_bouts": 0,
+          "flight_bouts_after_0_25_s": 0,
+          "reference_kinematic_flight_frames": 0,
+          "reference_kinematic_flight_bouts": 0,
+          "foot_support_switches": 19,
+          "foot_contact_fraction": {
+            "left": 0.52,
+            "right": 0.5633333333333334
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.10798193514347076,
+              "p95": 0.13008901476860046
+            },
+            "root_rotation_rad": {
+              "mean": 0.05961186811327934,
+              "p95": 0.08960585296154022
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 0.1797250509262085,
+              "p95": 0.3582311272621155
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 0.6861395239830017,
+              "p95": 1.8318681716918945
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.036058709025382996,
+              "p95": 0.04739164933562279
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 0.4811325967311859,
+              "p95": 0.910662055015564
+            },
+            "key_body_world_position_m": {
+              "mean": 0.1144460141658783,
+              "p95": 0.1413806676864624
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.023476142436265945,
+              "p95": 0.034258175641298294
+            },
+            "key_body_rotation_rad": {
+              "mean": 0.09954896569252014,
+              "p95": 0.14751185476779938
+            }
+          }
+        },
+        {
+          "seed": 43001,
+          "split": "mirror_reference",
+          "skill": "walk",
+          "motion_id": 0,
+          "phase_s": 0.749801516532898,
+          "motion_length_s": 1.033333420753479,
+          "motion": "g1_walk.pkl",
+          "initial_observation_sha256": "05fa20be963d30e3fb6b02e08c11e26c90ba72a18ddb04a26b636b43101fe9cc",
+          "id": "1",
+          "steps": 300,
+          "duration_s": 10.0,
+          "terminal": "TIME",
+          "completed": true,
+          "physical_fall": false,
+          "terminal_forbidden_contact": false,
+          "flight_frames": 0,
+          "flight_bouts": 0,
+          "flight_bouts_after_0_25_s": 0,
+          "reference_kinematic_flight_frames": 10,
+          "reference_kinematic_flight_bouts": 10,
+          "foot_support_switches": 19,
+          "foot_contact_fraction": {
+            "left": 0.5633333333333334,
+            "right": 0.54
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.12124835699796677,
+              "p95": 0.14417752623558044
+            },
+            "root_rotation_rad": {
+              "mean": 0.06525591760873795,
+              "p95": 0.09782582521438599
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 0.16549672186374664,
+              "p95": 0.32842114567756653
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 0.6827634572982788,
+              "p95": 1.6822079420089722
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.03728928789496422,
+              "p95": 0.04895901679992676
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 0.4845128357410431,
+              "p95": 0.900564968585968
+            },
+            "key_body_world_position_m": {
+              "mean": 0.12812894582748413,
+              "p95": 0.15415506064891815
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.02425026148557663,
+              "p95": 0.03306441754102707
+            },
+            "key_body_rotation_rad": {
+              "mean": 0.10171885043382645,
+              "p95": 0.14872461557388306
+            }
+          }
+        }
+      ],
+      "groups": {
+        "mirror_reference/walk": {
+          "episodes": 2,
+          "completion_count": 2,
+          "fall_count": 0,
+          "upstream_fail_count": 0,
+          "mean_duration_s": 10.0,
+          "mean_errors": {
+            "root_position_m": 0.11461514607071877,
+            "root_rotation_rad": 0.062433892861008644,
+            "root_linear_velocity_m_s": 0.17261088639497757,
+            "root_angular_velocity_rad_s": 0.6844514906406403,
+            "joint_position_mae_rad": 0.03667399846017361,
+            "joint_velocity_mae_rad_s": 0.4828227162361145,
+            "key_body_world_position_m": 0.12128747999668121,
+            "key_body_relative_position_m": 0.023863201960921288,
+            "key_body_rotation_rad": 0.1006339080631733
+          }
+        }
+      },
+      "locally_retained": [
+        {
+          "path": "r5/runs/mirror_walk_retry/mirror_walk_retry.npz",
+          "bytes": 228569,
+          "sha256": "65fac6aefd3e215e54bda7aba8333d8357efa7f81b830ddf533b96d2c721987c"
+        },
+        {
+          "path": "r5/runs/mirror_walk_retry/stdout.log",
+          "bytes": 8855,
+          "sha256": "4afe789ed2ab2be1ec095bf0339a10268144ab62979e2598b4f4747781f3ddd9"
+        }
+      ]
+    },
+    "hold_zero_shot": {
+      "dt": 0.03333333333333333,
+      "checkpoint_sha256": "5adec8cdbd90389f4aac981307a676a452e5cb478cab1ddddb27869e4cdaab4d",
+      "env_config": "multi_eval_env.yaml",
+      "future_target_steps": [
+        1,
+        2,
+        3
+      ],
+      "global_root_tracking": true,
+      "joint_names": [
+        "left_hip_pitch_joint",
+        "left_hip_roll_joint",
+        "left_hip_yaw_joint",
+        "left_knee_joint",
+        "left_ankle_pitch_joint",
+        "left_ankle_roll_joint",
+        "right_hip_pitch_joint",
+        "right_hip_roll_joint",
+        "right_hip_yaw_joint",
+        "right_knee_joint",
+        "right_ankle_pitch_joint",
+        "right_ankle_roll_joint",
+        "waist_yaw_joint",
+        "waist_roll_joint",
+        "waist_pitch_joint",
+        "left_shoulder_pitch_joint",
+        "left_shoulder_roll_joint",
+        "left_shoulder_yaw_joint",
+        "left_elbow_joint",
+        "left_wrist_roll_joint",
+        "left_wrist_pitch_joint",
+        "left_wrist_yaw_joint",
+        "right_shoulder_pitch_joint",
+        "right_shoulder_roll_joint",
+        "right_shoulder_yaw_joint",
+        "right_elbow_joint",
+        "right_wrist_roll_joint",
+        "right_wrist_pitch_joint",
+        "right_wrist_yaw_joint"
+      ],
+      "key_body_names": [
+        "left_ankle_roll_link",
+        "right_ankle_roll_link",
+        "head_link",
+        "left_wrist_yaw_link",
+        "right_wrist_yaw_link"
+      ],
+      "step_error_columns": [
+        "root_position_m",
+        "root_rotation_rad",
+        "root_linear_velocity_m_s",
+        "root_angular_velocity_rad_s",
+        "joint_position_mae_rad",
+        "joint_velocity_mae_rad_s",
+        "key_body_world_position_m",
+        "key_body_relative_position_m",
+        "key_body_rotation_rad"
+      ],
+      "contact_n": 5.0,
+      "flight_clearance_m": 0.01,
+      "episodes": [
+        {
+          "motion_id": 0,
+          "phase_s": 0.3100450038909912,
+          "split": "train_source",
+          "skill": "walk",
+          "motion_length_s": 3.1004478931427,
+          "motion": "walk_S0_normal_walk_0.pkl",
+          "initial_observation_sha256": "0ae3cf9696279e25f0453c1286e01e93aecc10985a83654aaa0cc7c2b52c72dc",
+          "id": "0",
+          "steps": 15,
+          "duration_s": 0.5,
+          "terminal": "FAIL",
+          "completed": false,
+          "physical_fall": true,
+          "terminal_forbidden_contact": false,
+          "flight_frames": 10,
+          "flight_bouts": 2,
+          "flight_bouts_after_0_25_s": 1,
+          "reference_kinematic_flight_frames": 10,
+          "reference_kinematic_flight_bouts": 2,
+          "foot_support_switches": 0,
+          "foot_contact_fraction": {
+            "left": 0.13333333333333333,
+            "right": 0.26666666666666666
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.3320614993572235,
+              "p95": 0.646445095539093
+            },
+            "root_rotation_rad": {
+              "mean": 0.7834432721138,
+              "p95": 1.0426617860794067
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 1.4864921569824219,
+              "p95": 1.850872278213501
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 5.469388484954834,
+              "p95": 10.447061538696289
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.409903347492218,
+              "p95": 0.5125762820243835
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 2.8216159343719482,
+              "p95": 5.1028900146484375
+            },
+            "key_body_world_position_m": {
+              "mean": 0.3029544949531555,
+              "p95": 0.45702970027923584
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.3796099126338959,
+              "p95": 0.5737940669059753
+            },
+            "key_body_rotation_rad": {
+              "mean": 1.5584803819656372,
+              "p95": 2.0856332778930664
+            }
+          }
+        },
+        {
+          "motion_id": 1,
+          "phase_s": 0.3100450038909912,
+          "split": "held_out_source",
+          "skill": "walk",
+          "motion_length_s": 3.1004478931427,
+          "motion": "walk_S1_normal_walk_0.pkl",
+          "initial_observation_sha256": "f359740672c2ea37fbb4df372af8b41467318844c70aeacc654280427ec88a23",
+          "id": "1",
+          "steps": 16,
+          "duration_s": 0.5333333333333333,
+          "terminal": "FAIL",
+          "completed": false,
+          "physical_fall": true,
+          "terminal_forbidden_contact": true,
+          "flight_frames": 1,
+          "flight_bouts": 1,
+          "flight_bouts_after_0_25_s": 1,
+          "reference_kinematic_flight_frames": 7,
+          "reference_kinematic_flight_bouts": 2,
+          "foot_support_switches": 0,
+          "foot_contact_fraction": {
+            "left": 0.75,
+            "right": 0.0
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.2959786653518677,
+              "p95": 0.669405460357666
+            },
+            "root_rotation_rad": {
+              "mean": 0.4773039221763611,
+              "p95": 0.6728866100311279
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 1.3613474369049072,
+              "p95": 2.1884355545043945
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 4.530027866363525,
+              "p95": 9.713102340698242
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.33380866050720215,
+              "p95": 0.44975876808166504
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 2.487460136413574,
+              "p95": 4.219635009765625
+            },
+            "key_body_world_position_m": {
+              "mean": 0.31560125946998596,
+              "p95": 0.5323582887649536
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.35157158970832825,
+              "p95": 0.5406348705291748
+            },
+            "key_body_rotation_rad": {
+              "mean": 1.0775102376937866,
+              "p95": 1.7453936338424683
+            }
+          }
+        },
+        {
+          "motion_id": 2,
+          "phase_s": 0.23998700082302094,
+          "split": "train_source",
+          "skill": "jog",
+          "motion_length_s": 2.3998658657073975,
+          "motion": "jog_s3_jog_001.pkl",
+          "initial_observation_sha256": "a2c0acfbdaea5194dfe7bb4300bf98891f8add67262c695fcaf386052ce20c4b",
+          "id": "2",
+          "steps": 13,
+          "duration_s": 0.43333333333333335,
+          "terminal": "FAIL",
+          "completed": false,
+          "physical_fall": true,
+          "terminal_forbidden_contact": true,
+          "flight_frames": 3,
+          "flight_bouts": 1,
+          "flight_bouts_after_0_25_s": 1,
+          "reference_kinematic_flight_frames": 13,
+          "reference_kinematic_flight_bouts": 1,
+          "foot_support_switches": 0,
+          "foot_contact_fraction": {
+            "left": 0.0,
+            "right": 0.5384615384615384
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.27562418580055237,
+              "p95": 0.5986443161964417
+            },
+            "root_rotation_rad": {
+              "mean": 0.9532134532928467,
+              "p95": 1.545406460762024
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 1.690226674079895,
+              "p95": 2.3808786869049072
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 7.130386829376221,
+              "p95": 10.64985179901123
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.4099968671798706,
+              "p95": 0.5364585518836975
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 3.7519352436065674,
+              "p95": 4.723975658416748
+            },
+            "key_body_world_position_m": {
+              "mean": 0.30209624767303467,
+              "p95": 0.486579954624176
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.34352001547813416,
+              "p95": 0.5340096354484558
+            },
+            "key_body_rotation_rad": {
+              "mean": 1.4452593326568604,
+              "p95": 2.048619270324707
+            }
+          }
+        },
+        {
+          "motion_id": 3,
+          "phase_s": 0.1997399926185608,
+          "split": "held_out_source",
+          "skill": "jog",
+          "motion_length_s": 1.9974039793014526,
+          "motion": "jog_u4_jog_002.pkl",
+          "initial_observation_sha256": "ce44c878a00d59c3000991d2c2cd61fbe5ff49d96381acfb75d4dc544d21fce2",
+          "id": "3",
+          "steps": 14,
+          "duration_s": 0.4666666666666667,
+          "terminal": "FAIL",
+          "completed": false,
+          "physical_fall": true,
+          "terminal_forbidden_contact": true,
+          "flight_frames": 2,
+          "flight_bouts": 2,
+          "flight_bouts_after_0_25_s": 1,
+          "reference_kinematic_flight_frames": 14,
+          "reference_kinematic_flight_bouts": 1,
+          "foot_support_switches": 0,
+          "foot_contact_fraction": {
+            "left": 0.7142857142857143,
+            "right": 0.0
+          },
+          "errors": {
+            "root_position_m": {
+              "mean": 0.3209152817726135,
+              "p95": 0.6727856993675232
+            },
+            "root_rotation_rad": {
+              "mean": 0.4456501603126526,
+              "p95": 0.8070263862609863
+            },
+            "root_linear_velocity_m_s": {
+              "mean": 1.768497347831726,
+              "p95": 2.3818249702453613
+            },
+            "root_angular_velocity_rad_s": {
+              "mean": 6.464290142059326,
+              "p95": 13.065948486328125
+            },
+            "joint_position_mae_rad": {
+              "mean": 0.5000860095024109,
+              "p95": 0.5986227989196777
+            },
+            "joint_velocity_mae_rad_s": {
+              "mean": 3.5051519870758057,
+              "p95": 6.405663013458252
+            },
+            "key_body_world_position_m": {
+              "mean": 0.3457639217376709,
+              "p95": 0.48731598258018494
+            },
+            "key_body_relative_position_m": {
+              "mean": 0.3911488354206085,
+              "p95": 0.5177726149559021
+            },
+            "key_body_rotation_rad": {
+              "mean": 1.530681848526001,
+              "p95": 1.9451147317886353
+            }
+          }
+        }
+      ],
+      "groups": {
+        "held_out_source/jog": {
+          "episodes": 1,
+          "completion_count": 0,
+          "fall_count": 1,
+          "upstream_fail_count": 1,
+          "mean_duration_s": 0.4666666666666667,
+          "mean_errors": {
+            "root_position_m": 0.3209152817726135,
+            "root_rotation_rad": 0.4456501603126526,
+            "root_linear_velocity_m_s": 1.768497347831726,
+            "root_angular_velocity_rad_s": 6.464290142059326,
+            "joint_position_mae_rad": 0.5000860095024109,
+            "joint_velocity_mae_rad_s": 3.5051519870758057,
+            "key_body_world_position_m": 0.3457639217376709,
+            "key_body_relative_position_m": 0.3911488354206085,
+            "key_body_rotation_rad": 1.530681848526001
+          }
+        },
+        "held_out_source/walk": {
+          "episodes": 1,
+          "completion_count": 0,
+          "fall_count": 1,
+          "upstream_fail_count": 1,
+          "mean_duration_s": 0.5333333333333333,
+          "mean_errors": {
+            "root_position_m": 0.2959786653518677,
+            "root_rotation_rad": 0.4773039221763611,
+            "root_linear_velocity_m_s": 1.3613474369049072,
+            "root_angular_velocity_rad_s": 4.530027866363525,
+            "joint_position_mae_rad": 0.33380866050720215,
+            "joint_velocity_mae_rad_s": 2.487460136413574,
+            "key_body_world_position_m": 0.31560125946998596,
+            "key_body_relative_position_m": 0.35157158970832825,
+            "key_body_rotation_rad": 1.0775102376937866
+          }
+        },
+        "train_source/jog": {
+          "episodes": 1,
+          "completion_count": 0,
+          "fall_count": 1,
+          "upstream_fail_count": 1,
+          "mean_duration_s": 0.43333333333333335,
+          "mean_errors": {
+            "root_position_m": 0.27562418580055237,
+            "root_rotation_rad": 0.9532134532928467,
+            "root_linear_velocity_m_s": 1.690226674079895,
+            "root_angular_velocity_rad_s": 7.130386829376221,
+            "joint_position_mae_rad": 0.4099968671798706,
+            "joint_velocity_mae_rad_s": 3.7519352436065674,
+            "key_body_world_position_m": 0.30209624767303467,
+            "key_body_relative_position_m": 0.34352001547813416,
+            "key_body_rotation_rad": 1.4452593326568604
+          }
+        },
+        "train_source/walk": {
+          "episodes": 1,
+          "completion_count": 0,
+          "fall_count": 1,
+          "upstream_fail_count": 1,
+          "mean_duration_s": 0.5,
+          "mean_errors": {
+            "root_position_m": 0.3320614993572235,
+            "root_rotation_rad": 0.7834432721138,
+            "root_linear_velocity_m_s": 1.4864921569824219,
+            "root_angular_velocity_rad_s": 5.469388484954834,
+            "joint_position_mae_rad": 0.409903347492218,
+            "joint_velocity_mae_rad_s": 2.8216159343719482,
+            "key_body_world_position_m": 0.3029544949531555,
+            "key_body_relative_position_m": 0.3796099126338959,
+            "key_body_rotation_rad": 1.5584803819656372
+          }
+        }
+      },
+      "locally_retained": [
+        {
+          "path": "r5/runs/hold_zero_shot/hold_zero_shot.npz",
+          "bytes": 38840,
+          "sha256": "79377d036f01b64eb283077d342cc0d6390dd27832a04a4abbdd2b1b64bb9132"
+        },
+        {
+          "path": "r5/runs/hold_zero_shot/stdout.log",
+          "bytes": 9559,
+          "sha256": "edb41c4b4b73950fc507cdbcb8648c47f76e66f24bbdb8d05dfb6c1875ef4823"
+        }
+      ]
+    }
+  },
+  "public_media": [
+    {
+      "path": "r5_motion_tracking/media/hold_zero_shot_jog_3.mp4",
+      "bytes": 43373,
+      "sha256": "d2ac499661696f4bdc787efb9e4815b83608616897fff9921912c421d7d52138"
+    },
+    {
+      "path": "r5_motion_tracking/media/hold_zero_shot_jog_3_frames.jpg",
+      "bytes": 82971,
+      "sha256": "104e026a07a40b921b5001116ee6cad085ad0b7cb75253ef39d352b3e600a7c3"
+    },
+    {
+      "path": "r5_motion_tracking/media/hold_zero_shot_walk_1.mp4",
+      "bytes": 42322,
+      "sha256": "cf14ce6c7809851be79af30719092d8e824212d0f5935125ae7bf0685c2ed497"
+    },
+    {
+      "path": "r5_motion_tracking/media/hold_zero_shot_walk_1_frames.jpg",
+      "bytes": 80139,
+      "sha256": "e73368fe5bded7ac286d09fca4113cb10c02f9636b97989bbf1b3b5f05cdf0d9"
+    }
+  ]
+}

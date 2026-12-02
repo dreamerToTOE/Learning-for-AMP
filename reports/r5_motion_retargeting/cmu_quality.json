@@ -1,0 +1,140 @@
+{
+  "source": "CMU Graphics Lab Motion Capture Database, subject 35",
+  "catalog": "https://mocap.cs.cmu.edu/search.php?subjectnumber=35",
+  "license": "https://mocap.cs.cmu.edu/faqs.php",
+  "asf_sha256": "2a8e2eda3c0d7d828566b2a9a8ab36b2b8b3864110574e8b73c8f069fded416c",
+  "metres_per_asf_length_unit": 0.05644444444444444,
+  "fps": 120,
+  "clips": [
+    {
+      "source_trial": "35_01",
+      "amc_sha256": "0743f4ea48e7e199cd56b2810b5ce81f8ede08d32ff79aa4e363c44cc4fe33aa",
+      "motion_file": "cmu_35_01.pkl",
+      "motion_sha256": "556631317e5888d2bf49aaf598d6e9e17560c0eefde2dfa57ae97078145890a4",
+      "mean_forward_velocity_m_s": 0.7547768918204241,
+      "leg_scale": 0.5856832296257104,
+      "constant_root_height_offset_m": 0.8025052519110866,
+      "weighted_ik_residual_median": 0.030601453499176794,
+      "weighted_ik_residual_max": 0.05811666387364334,
+      "frames": 358,
+      "seconds": 2.975,
+      "fps": 120.00000000000043,
+      "joint_hard_violation_fraction": 0.0,
+      "joint_soft_violation_fraction": 0.005104989404738971,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "maximum_root_position_step_m": 0.012405854403421467,
+      "maximum_root_rotation_step_rad": 0.05528829735962303,
+      "maximum_root_velocity_jump_m_s": 0.5963160327906432,
+      "minimum_sole_m": -0.0024505485473652984,
+      "double_air_geometry_fraction": 0.6089385474860335,
+      "alternating_support_events": 5,
+      "feet": {
+        "left": {
+          "support_fraction": 0.2988826815642458,
+          "support_intervals_s": [
+            [
+              0.4749999999999983,
+              0.7583333333333306
+            ],
+            [
+              1.5833333333333277,
+              1.89166666666666
+            ],
+            [
+              2.683333333333324,
+              2.9833333333333227
+            ]
+          ],
+          "slip_intervals_observed": 104,
+          "slip_distance_m": 0.23039582860196173,
+          "slip_speed_m_s": 0.26584134069457216,
+          "slip_speed_p95_m_s": 0.5719352704826772
+        },
+        "right": {
+          "support_fraction": 0.09217877094972067,
+          "support_intervals_s": [
+            [
+              0.033333333333333215,
+              0.04166666666666652
+            ],
+            [
+              0.058333333333333126,
+              0.07499999999999973
+            ],
+            [
+              1.149999999999996,
+              1.2416666666666623
+            ],
+            [
+              2.2416666666666587,
+              2.3999999999999915
+            ]
+          ],
+          "slip_intervals_observed": 29,
+          "slip_distance_m": 0.0557667887033863,
+          "slip_speed_m_s": 0.2307591256691855,
+          "slip_speed_p95_m_s": 0.31293782651164465
+        }
+      }
+    },
+    {
+      "source_trial": "35_17",
+      "amc_sha256": "8096cd53878242dbc35e987288cef6ae81d4e1c0e207086639bbed5cc06c8fee",
+      "motion_file": "cmu_35_17.pkl",
+      "motion_sha256": "c6556178f31df35d121440d63802e1d86743ed5251acd7cc016639abac0d10cb",
+      "mean_forward_velocity_m_s": 1.861578208689918,
+      "leg_scale": 0.5856832296257104,
+      "constant_root_height_offset_m": 0.7555497840639815,
+      "weighted_ik_residual_median": 0.040300884689408935,
+      "weighted_ik_residual_max": 0.07618817772270556,
+      "frames": 167,
+      "seconds": 1.3833333333333333,
+      "fps": 120.00000000000043,
+      "joint_hard_violation_fraction": 0.0,
+      "joint_soft_violation_fraction": 0.019202973363617593,
+      "maximum_quaternion_norm_error": 2.220446049250313e-16,
+      "maximum_root_position_step_m": 0.018512534279467027,
+      "maximum_root_rotation_step_rad": 0.089854113155228,
+      "maximum_root_velocity_jump_m_s": 0.27565020474085133,
+      "minimum_sole_m": -0.005814823442026047,
+      "double_air_geometry_fraction": 0.6646706586826348,
+      "alternating_support_events": 3,
+      "feet": {
+        "left": {
+          "support_fraction": 0.2215568862275449,
+          "support_intervals_s": [
+            [
+              0.3999999999999986,
+              0.5333333333333314
+            ],
+            [
+              1.124999999999996,
+              1.2999999999999954
+            ]
+          ],
+          "slip_intervals_observed": 35,
+          "slip_distance_m": 0.17026428845940123,
+          "slip_speed_m_s": 0.5837632747179492,
+          "slip_speed_p95_m_s": 0.9388087757903721
+        },
+        "right": {
+          "support_fraction": 0.11377245508982035,
+          "support_intervals_s": [
+            [
+              0.04166666666666652,
+              0.13333333333333286
+            ],
+            [
+              0.8083333333333305,
+              0.8749999999999969
+            ]
+          ],
+          "slip_intervals_observed": 17,
+          "slip_distance_m": 0.08498007539991782,
+          "slip_speed_m_s": 0.599859355764128,
+          "slip_speed_p95_m_s": 0.7192580053994448
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Project Status
 
-**2026-11-26 · 第一轮已中期归档，AMP-G1 最终工程验收尚未通过。** R1–R3 算法学习、工程复现和有限对照已完成，七份主模型冻结。R5 接续 Motion Tracking / Motion Retargeting 学习。AMP-G1 性能优化在 R7 恢复，简历核心项目资格在 R8 判断。
+**2026-12-03 · R5 动作重定向和闭环探针已归档。** R5-1 在 CPU 上重定向了 CMU 步行与跑/慢跑并审计 HOLD。上游步行权重复测 2/2 跑满 10 秒，HOLD 走跑零样本探针 0/4 完成。正式训练门禁快照只余 2,383 MiB，低于要求的 5,500 MiB。第一轮 AMP 模型仍冻结，最终工程及简历核心项目待 R8 验收。 [离线质量](reports/R5_1_motion_retargeting.md) · [闭环与显存](reports/R5_2_3_motion_tracking.md)
 
 | 读者要找的内容 | 入口 |
 | --- | --- |
@@ -120,7 +120,7 @@
 
 ## 下一步
 
-1. R5-0 已选定本机 MimicKit DeepMimic，复核历史五回合并在 CPU 验证跟踪奖励。R5-1 准备许可明确的重定向小样本，之后补充闭环跟踪误差评估。 [R5-0 实测与命令](reports/R5_0_motion_tracking_entry.md)
+1. R5-1 已完成 CPU 质量审计。R5-2/R5-3 的正式单动作和双动作 DeepMimic PPO 等空闲显存达到 5,500 MiB 后再进行。先按锁定预算做单动作 smoke，再验证双动作走与慢跑的持续跟踪、足端接触及留出试次。 [复跑命令和预算](reports/R5_2_3_motion_tracking.md#解除显存阻塞后的最小预算)
 2. R6 补齐独立推理、Sim2Sim、DR、HIM/RMA 及部署基础。R1–R3 的训练和参数搜索已经关闭，冻结权重及失败记录作为后续参照。
 3. R7 在相关学习及基本复现就绪后，以冻结 R2/R3 基线恢复。预先冻结量化门槛，再由 R8 按实测判定是否作为简历核心项目。 [路线图](docs/ROADMAP.md#r7--amp-g1-第二轮综合完善)
 
@@ -133,7 +133,8 @@
 | R2 G1 单技能 | COMPLETE_WITH_LIMITATIONS | 仿真步行验收通过，原始数据来源与许可待核验。 [冻结评估](reports/R2_g1_single_skill.md) |
 | R3 多技能诊断与消融 | COMPLETE_WITH_LIMITATIONS | R3-0 完成，R3-1/2 为 `PARTIAL`。R3-3 完成同预算对照，在持续慢跑及完整走跑切换上为 `NEGATIVE_RESULT`。 [混合 AMP 独立评估](reports/R3_walk_jog_baseline.md) · [条件判别器对照](reports/R3_speed_amp.md) |
 | R4 AMP 第一轮中期归档 | INTERIM_ARCHIVED | [第一轮总结](reports/FINAL_REPORT.md) · [逐文件证据](reports/amp_g1_archive/local_artifacts.json) |
-| R5 Motion Tracking / BeyondMimic | IN_PROGRESS · R5-0 审计完成 | [上游、现有推理与奖励校验](reports/R5_0_motion_tracking_entry.md) |
+| R5-0 / R5-1 Motion Tracking 和动作重定向 | COMPLETE_WITH_LIMITATIONS | [上游与奖励校验](reports/R5_0_motion_tracking_entry.md) · [两条 CMU 完整试次及 HOLD 质量审计](reports/R5_1_motion_retargeting.md) |
+| R5-2 / R5-3 G1 单动作与多动作跟踪 | PARTIAL · BLOCKED_GPU_MEMORY | 两环境镜像闭环成功，四环境 HOLD 零样本失败，正式训练 0 步。 [实测与媒体](reports/R5_2_3_motion_tracking.md) |
 | R6 鲁棒运控与部署 | NOT_STARTED | [路线图](docs/ROADMAP.md) |
 | R7 AMP-G1 第二轮综合完善 | WAITING_PREREQUISITES | [技术与恢复入口](docs/AMP_G1_FUTURE_PLAN.md#二轮恢复入口) |
 | R8 最终工程验收与求职材料 | NOT_STARTED | [验收表](docs/ROADMAP.md#r8--最终工程验收与求职材料) |

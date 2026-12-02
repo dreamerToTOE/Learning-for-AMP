@@ -1,6 +1,6 @@
 # Learning-for-AMP
 
-> **第一轮 AMP 学习与实验已归档，模型已冻结。** 当前进入 R5 Motion Tracking / Motion Retargeting。AMP-G1 最终性能目标尚未达到，简历核心项目尚未验收。更新于 2026-11-26。 [当前状态](docs/AMP_G1_CURRENT_STATE.md)
+> **第一轮 AMP 学习与实验已归档，模型已冻结。** R5-1 已完成重定向与 CPU 审计。R5-2/R5-3 已完成小规模跟踪探针，正式训练受显存门禁阻塞。AMP-G1 最终工程与简历核心项目仍待验收。更新于 2026-12-03。 [当前状态](PROJECT_STATUS.md)
 
 ## 项目目标
 
@@ -33,6 +33,8 @@
 | [面试复习](docs/AMP_G1_INTERVIEW_GUIDE.md) | 以实际实验为例的算法和工程问答 |
 | [工件与复现索引](docs/AMP_G1_ARTIFACT_INDEX.md) | 本地文件、字节数、SHA-256、远程副本及复跑命令 |
 | [R5-0 Motion Tracking 入门](reports/R5_0_motion_tracking_entry.md) | 参考跟踪入口、CPU 奖励检查、既有闭环与下一步重定向 |
+| [R5-1 重定向与质量审计](reports/R5_1_motion_retargeting.md) | CMU 完整步行与跑/慢跑、HOLD 对照、逐足质量数据与关键帧 |
+| [R5-2/R5-3 G1 跟踪](reports/R5_2_3_motion_tracking.md) | 镜像步行复测、HOLD 零样本失败视频、显存门禁与待执行预算 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | R0–R8 分阶段任务、优先级、停止条件 |
 | [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | 公平对照、训练日志、统一评估、诊断与消融 |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | 新 Codex 窗口接手、R5 当前入口、R7 恢复顺序 |
