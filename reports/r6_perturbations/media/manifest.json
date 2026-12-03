@@ -1,0 +1,78 @@
+{
+  "purpose": "Nominal and perturbation rollouts in native CPU MuJoCo from the same R3 HOLD-derived reset pose.",
+  "hold": {
+    "name": "HOLD: Humanoid Omniskill Loco-manipulation Dataset",
+    "authors": "RAI Institute and Boston Dynamics",
+    "license": "CC BY 4.0",
+    "source": "https://github.com/rai-opensource/hold/tree/f80b04d384d4ec8922c88deada878c88597a3cf9",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "change": "The initial reference phase seeds the policies. Closed-loop outputs are rendered with comparison panels and overlays."
+  },
+  "g1": {
+    "author": "Unitree Robotics",
+    "license": "BSD-3-Clause",
+    "asset_provenance": "reports/R2_g1_single_skill.md#资产与动作"
+  },
+  "episodes": [
+    {
+      "video": "perturbation_fall.mp4",
+      "bytes": 118223,
+      "sha256": "44bac9e340c9ad1208e277dced4663b7cf7e58e85c0ee422b7f41cb0ca643132",
+      "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "case": "46000_walk",
+      "initial_skill": "walk",
+      "command_m_s": 1.0,
+      "condition": "friction__0.4",
+      "parameters": "Sliding friction 0.40 (nominal 1.00); no other changes",
+      "first_time_s": 0.03333333333333333,
+      "final_time_s": 2.1333333333333333,
+      "nominal_terminal": "TIME",
+      "nominal_seconds": 10.0,
+      "perturbed_terminal": "FAIL",
+      "perturbed_seconds": 1.1333333333333333,
+      "frames": 64,
+      "video_seconds": 2.13,
+      "verified_run": "verified_full",
+      "perturbed_fall_reasons": [
+        "low_pelvis"
+      ],
+      "display": "After termination, the perturbed pose is held for 1 s while the nominal trace continues."
+    },
+    {
+      "video": "perturbation_recovery.mp4",
+      "bytes": 182153,
+      "sha256": "22f5f8e61131828567188070403871b5d9288a13ac78dc604029072360518dd9",
+      "renderer": "llvmpipe (LLVM 15.0.7, 256 bits)",
+      "case": "46005_walk",
+      "initial_skill": "walk",
+      "command_m_s": 1.0,
+      "condition": "friction__0.4",
+      "parameters": "Sliding friction 0.40 (nominal 1.00); no other changes",
+      "first_time_s": 4.533333333333333,
+      "final_time_s": 7.333333333333333,
+      "nominal_terminal": "TIME",
+      "nominal_seconds": 10.0,
+      "perturbed_terminal": "TIME",
+      "perturbed_seconds": 10.0,
+      "frames": 85,
+      "video_seconds": 2.83,
+      "verified_run": "verified_full",
+      "supported_slide": {
+        "definition": "Per control step, max over feet above 5 N of normal-force-weighted horizontal contact point speed. Means across indicated 1-based windows.",
+        "contact_burst_control_steps": [
+          168,
+          173
+        ],
+        "later_supported_control_steps": [
+          180,
+          209
+        ],
+        "nominal_burst_mean_m_s": 0.06681598621496204,
+        "perturbed_burst_mean_m_s": 1.4460302414879644,
+        "perturbed_later_mean_m_s": 0.2509569564061802,
+        "perturbed_later_mean_vx_m_s": 1.1942234112807988,
+        "perturbed_later_minimum_pelvis_z_m": 0.744088176710015
+      }
+    }
+  ]
+}

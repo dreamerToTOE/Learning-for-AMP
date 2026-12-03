@@ -105,7 +105,7 @@ R4 AMP 归档后优先推进。优先复用公开成熟实现，先核实上游 
 - R6-3：学习 RMA/HIM 的历史编码与适应原理；只在明确存在需要适应的动态差异且资源足够时尝试最小实验，不强制另训大型模型。
 - R6-4：真机 Sim2Real 为独立授权任务。没有 G1 硬件及现场授权时保持 BLOCKED/NOT_STARTED，Sim2Sim 不冒充真机。现有机械臂 Sim2Real 仓库继续独立，不自动修改。
 
-R6-0 已完成，R6-1 按有限名义平地条件完成。R6-2 至 R6-4 尚未启动。 [两份冻结策略的 CPU 闭环结果](../reports/R6_0_1_standalone_and_sim2sim.md)
+R6-0 已完成，R6-1 按有限名义平地条件完成。R6-2a 已完成 CPU 单因素及留出组合扫描，R6-2b 待开展有界随机化训练。R6-3 的部署观测准入已有数据，历史适应待比较 DR 基线。R6-4 尚未启动。 [独立闭环](../reports/R6_0_1_standalone_and_sim2sim.md) · [扰动和准入](../reports/R6_2a_perturbation_sensitivity.md)
 
 ## R7 — AMP-G1 第二轮综合完善
 

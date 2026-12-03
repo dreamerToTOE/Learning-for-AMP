@@ -187,6 +187,10 @@ class G1Simulation:
              > self.config["foot_contact_n"]),
         ) if flag]
 
+    def advance(self, target):
+        self.data.ctrl[:] = target
+        mj.mj_step(self.model, self.data, nstep=self.decimation)
+
     @torch.inference_mode()
     def run(self, case, actor, steps):
         m, d = self.model, self.data
@@ -203,8 +207,7 @@ class G1Simulation:
             since = perf_counter()
             target = actor(torch.from_numpy(obs)).numpy()
             elapsed_ms = (perf_counter() - since) * 1000
-            d.ctrl[:] = target
-            mj.mj_step(m, d, nstep=self.decimation)
+            self.advance(target)
             if not np.isclose(d.time, step * dt, atol=1e-10) or any(item.number for item in d.warning):
                 raise RuntimeError(f"Native MuJoCo numerical warning or time reset at {case['id']}:{step}")
             if not np.isfinite(d.qpos).all() or not np.isfinite(d.qvel).all():

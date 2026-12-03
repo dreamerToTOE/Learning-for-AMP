@@ -1,6 +1,6 @@
 # Learning-for-AMP
 
-> **第一轮 AMP 学习与实验已归档，模型已冻结。** R6 已在 CPU 上完成独立 Actor 校验和原生 MuJoCo 闭环。R5-2/R5-3 的正式跟踪训练受显存门禁阻塞。AMP-G1 最终工程与简历核心项目仍待验收。更新于 2026-12-03。 [当前状态](PROJECT_STATUS.md)
+> **第一轮 AMP 学习与实验已归档，模型已冻结。** R6 已在 CPU 上完成独立 Actor 校验、原生 MuJoCo 闭环和扰动体检。R5-2/R5-3 的正式跟踪训练受显存门禁阻塞。AMP-G1 最终工程与简历核心项目仍待验收。更新于 2026-12-03。 [当前状态](PROJECT_STATUS.md)
 
 ## 项目目标
 
@@ -21,6 +21,7 @@
 - R2 G1 4.194M 冻结基线在 100 个参考相位初态全部行走 10 s，平均前进 9.21 m、横向漂移 2.51 m。R1 与 G1 实验在 RTX 3070 8 GiB 上测得。 [G1 报告](reports/R2_g1_single_skill.md)
 - R3 两个条件控制模型对 1.0/1.9 m/s 有速度响应。低速持续步行为 25/32 和 24/32。持续慢跑及双向完整切换均为 0/32。 [同预算对照与视频](reports/R3_speed_amp.md)
 - R6 原生 MuJoCo 闭环中，R2 步行 35/35 跑满 10 秒，仍有约 2.6 m 横向漂移。R3 普通 D 两档指令分别 10/12 跑满。稳定慢跑、方向控制、双向切换、系统鲁棒性与真机验证仍待开展。 [独立推理、闭环结果和视频](reports/R6_0_1_standalone_and_sim2sim.md)
+- R6-2a 在同批初态完成 3,481 个纯 CPU 闭环回合。R3 在 8.33 ms 执行延迟下出现额外跌倒，摩擦 0.30 时两档指令均无法走满。高度高估和航向误差分别暴露稳定性与方向缺口。 [扰动曲线与配对视频](reports/R6_2a_perturbation_sensitivity.md)
 
 ## 导航
 
@@ -36,6 +37,7 @@
 | [R5-1 重定向与质量审计](reports/R5_1_motion_retargeting.md) | CMU 完整步行与跑/慢跑、HOLD 对照、逐足质量数据与关键帧 |
 | [R5-2/R5-3 G1 跟踪](reports/R5_2_3_motion_tracking.md) | 镜像步行复测、HOLD 零样本失败视频、显存门禁与待执行预算 |
 | [R6-0/R6-1 独立推理与 Sim2Sim](reports/R6_0_1_standalone_and_sim2sim.md) | Actor 接口、CPU 数值回归、跨引擎配对评估和录像 |
+| [R6-2a 扰动敏感度](reports/R6_2a_perturbation_sensitivity.md) | 单因素阈值、组合留出、部署观测与历史适应准入 |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | R0–R8 分阶段任务、优先级、停止条件 |
 | [docs/EXPERIMENT_PROTOCOL.md](docs/EXPERIMENT_PROTOCOL.md) | 公平对照、训练日志、统一评估、诊断与消融 |
 | [docs/HANDOFF.md](docs/HANDOFF.md) | 新 Codex 窗口接手、R5 当前入口、R7 恢复顺序 |

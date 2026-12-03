@@ -1,6 +1,6 @@
 # Project Status
 
-**2026-12-03 · R6-0 独立 Actor 导出与 R6-1 CPU Sim2Sim 已归档。** 两份 Actor 的离线动作误差均为 0 rad。原生 MuJoCo 闭环中，R2 步行 35/35 跑满 10 秒，横向漂移仍约 2.6 m。R3 两档速度指令各 10/12 跑满，两个慢跑初态仍跌倒。第一轮模型保持冻结，最终工程及简历核心项目待 R8 验收。 [R6 报告与录像](reports/R6_0_1_standalone_and_sim2sim.md)
+**2026-12-03 · R6-2a CPU 扰动扫描已归档。** 对两份冻结 G1 策略完成 3,481 回合。摩擦、控制延迟、位置增益 kp 以及组合扰动均测出明确失稳。R3 高估骨盆高度 3 cm 时新增 4 次前倾跌倒，航向偏差主要改变横漂。R6-2b 训练与历史适应待启动，最终工程及简历核心项目待 R8 验收。 [扰动报告、图和录像](reports/R6_2a_perturbation_sensitivity.md)
 
 | 读者要找的内容 | 入口 |
 | --- | --- |
@@ -14,10 +14,11 @@
 | 官方 Humanoid28 纯风格 AMP。40.96M 步、97/100 跑满约 10 秒 | 公平直立任务下的 PPO/AMP 性能对照及跨训练 seed |
 | G1 单技能 AMP。4.194M 步、100/100 个新参考相位持续步行 10 秒，平均前进 9.21 m、横向漂移 2.51 m | 低漂移及方向跟踪、未见源动作的可靠性 |
 | G1 初步速度指令。A/B 的 1.0 m/s 步行 25/32 和 24/32，条件 D 提高该种子高速响应 | 持续慢跑、双向完整切换、系统鲁棒性 |
-| R2 步行和 R3 普通 D 可用独立 Actor 在原生 MuJoCo 闭环推理 | 传感器状态估计、部署实时性、真机验证 |
+| R2 步行和 R3 普通 D 可用独立 Actor 在原生 MuJoCo 闭环推理，已有固定初态扰动和估计误差体检 | 实际传感器状态估计、DR 效果、部署实时性、真机验证 |
 
 ## 主要实验状态
 
+- **R6-2a / COMPLETE，R6-3 部署观测预审完成。** 59 个条件各用相同 59 回合，包含 3 个预冻结组合。三组合在名义可走满的 55 回合中新增跌倒 10、18、52 次。优先验证摩擦、延迟及 kp 的有界 DR，按部署观测缺口安排局部输入对照。 [扫描数据](reports/r6_perturbations/summary.json) · [准入判断](reports/R6_2a_perturbation_sensitivity.md#后续准入结论)
 - **R6-0 / COMPLETE，R6-1 / COMPLETE_WITH_LIMITATIONS。** 16,555 条真实闭环观测上原 Agent 与独立 Actor 逐元素一致。原生 MuJoCo 的 59 回合覆盖五个 R2 固定初态、30 个 R2 留出相位和 R3 的两档配对指令。 [配对评估、模型和视频](reports/R6_0_1_standalone_and_sim2sim.md)
 - **R5-1 已完成，R5-2/3 正式训练受显存门禁阻塞。** CPU 完成 CMU 重定向和 HOLD 质量审计。DeepMimic 上游步行复测 2/2 跑满 10 秒，HOLD 走跑零样本探针 0/4 完成。 [离线质量](reports/R5_1_motion_retargeting.md) · [闭环与显存](reports/R5_2_3_motion_tracking.md)
 - **R3 核心实验 / COMPLETE_WITH_LIMITATIONS，更新于 2026-11-25。** R3-2 普通判别器与 R3-3 条件判别器各完成 4.194M 步，末档均已冻结。1.0 m/s 指令下分别有 25/32、24/32 持续步行。两组在 1.9 m/s 指令下持续慢跑均为 0/32，两个切换方向均未完成双技能切换。条件判别器提高了高速指令响应。 [同预算对照和配对视频](reports/R3_speed_amp.md)
@@ -124,7 +125,7 @@
 ## 下一步
 
 1. R5-1 已完成 CPU 质量审计。R5-2/R5-3 的正式单动作和双动作 DeepMimic PPO 等空闲显存达到 5,500 MiB 后再进行。先按锁定预算做单动作 smoke，再验证双动作走与慢跑的持续跟踪、足端接触及留出试次。 [复跑命令和预算](reports/R5_2_3_motion_tracking.md#解除显存阻塞后的最小预算)
-2. 从 R6-1 的相同初态和冻结策略开始 R6-2，有界测试摩擦、延迟等具体扰动。R6-3 先梳理 HIM/RMA 的历史适应机制，再按实测缺口选择验证。 [R6 路线](docs/ROADMAP.md#r6--鲁棒运控与部署)
+2. R6-2b 以摩擦、执行延迟和 kp 为首轮候选，用 R6-2a 的固定组合评估。R6-3 优先量化实际部署输入与时延，历史适应等待有界 DR 对照。 [准入判断](reports/R6_2a_perturbation_sensitivity.md#后续准入结论)
 3. R7 在相关学习及基本复现就绪后，以冻结 R2/R3 基线恢复。预先冻结量化门槛，再由 R8 按实测判定是否作为简历核心项目。 [路线图](docs/ROADMAP.md#r7--amp-g1-第二轮综合完善)
 
 ## 阶段记录
@@ -140,7 +141,10 @@
 | R5-2 / R5-3 G1 单动作与多动作跟踪 | PARTIAL · BLOCKED_GPU_MEMORY | 两环境镜像闭环成功，四环境 HOLD 零样本失败，正式训练 0 步。 [实测与媒体](reports/R5_2_3_motion_tracking.md) |
 | R6-0 Actor 独立推理 | COMPLETE | [接口与 CPU 校验](reports/R6_0_1_standalone_and_sim2sim.md) |
 | R6-1 原生 MuJoCo Sim2Sim | COMPLETE_WITH_LIMITATIONS | [59 回合配对评估](reports/r6_0_1_summary.json) |
-| R6-2 至 R6-4 鲁棒性、历史适应、真机 | NOT_STARTED | [路线图](docs/ROADMAP.md#r6--鲁棒运控与部署) |
+| R6-2a 扰动敏感度 | COMPLETE | [CPU 单因素与组合留出](reports/R6_2a_perturbation_sensitivity.md) |
+| R6-2b Domain Randomization | NOT_STARTED | [训练因素建议](reports/R6_2a_perturbation_sensitivity.md#后续准入结论) |
+| R6-3 部署观测与历史适应 | ADMISSION_DIAGNOSED | 观测缺口已测，HIM/RMA 待 DR 基准。 [观测与准入](reports/R6_2a_perturbation_sensitivity.md#部署输入的量化审查) |
+| R6-4 真机 | NOT_STARTED | [路线图](docs/ROADMAP.md#r6--鲁棒运控与部署) |
 | R7 AMP-G1 第二轮综合完善 | WAITING_PREREQUISITES | [技术与恢复入口](docs/AMP_G1_FUTURE_PLAN.md#二轮恢复入口) |
 | R8 最终工程验收与求职材料 | NOT_STARTED | [验收表](docs/ROADMAP.md#r8--最终工程验收与求职材料) |
 

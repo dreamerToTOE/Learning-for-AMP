@@ -1,0 +1,174 @@
+{
+  "device": "cpu",
+  "sample": "All 300 control observations of every nominal 10 s finisher",
+  "source_trace_sha256": "ff777ecc0356c2253ff0c371b9394ed8b19056dc957cffc9ac5cdcb2b0af3643",
+  "policies": {
+    "r2": {
+      "cases": 35,
+      "observations": 10500,
+      "actor_sha256": "11f21b9b8e4d4aef479b85009a6e2d45c41f37fe5ec453778a0103b4bdeb80e0",
+      "features": {
+        "pelvis_z_m": {
+          "observation_index": 0,
+          "normalizer_std": 0.10599330812692642,
+          "offsets": [
+            {
+              "offset": -0.03,
+              "offset_over_std": -0.28303673628221093,
+              "target_rms_per_observation_median_rad": 0.006617623381316662,
+              "target_rms_per_observation_p95_rad": 0.011383265256881714,
+              "target_element_max_abs_rad": 0.044042184948921204,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": -0.015,
+              "offset_over_std": -0.14151836814110547,
+              "target_rms_per_observation_median_rad": 0.0033213873393833637,
+              "target_rms_per_observation_p95_rad": 0.005696197971701622,
+              "target_element_max_abs_rad": 0.022293180227279663,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.015,
+              "offset_over_std": 0.14151836814110547,
+              "target_rms_per_observation_median_rad": 0.0033442790154367685,
+              "target_rms_per_observation_p95_rad": 0.005684348754584789,
+              "target_element_max_abs_rad": 0.021832101047039032,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.03,
+              "offset_over_std": 0.28303673628221093,
+              "target_rms_per_observation_median_rad": 0.006706275511533022,
+              "target_rms_per_observation_p95_rad": 0.011335643008351326,
+              "target_element_max_abs_rad": 0.04287603124976158,
+              "affected_feature_clip_fraction": 0.0
+            }
+          ]
+        },
+        "world_vx_m_s": {
+          "observation_index": 7,
+          "normalizer_std": 0.4782261252403259,
+          "offsets": [
+            {
+              "offset": -0.2,
+              "offset_over_std": -0.4182122001375244,
+              "target_rms_per_observation_median_rad": 0.00904263649135828,
+              "target_rms_per_observation_p95_rad": 0.01217745989561081,
+              "target_element_max_abs_rad": 0.04698145389556885,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": -0.1,
+              "offset_over_std": -0.2091061000687622,
+              "target_rms_per_observation_median_rad": 0.004536515101790428,
+              "target_rms_per_observation_p95_rad": 0.006086835637688637,
+              "target_element_max_abs_rad": 0.02394426055252552,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.1,
+              "offset_over_std": 0.2091061000687622,
+              "target_rms_per_observation_median_rad": 0.004542793147265911,
+              "target_rms_per_observation_p95_rad": 0.006040819920599461,
+              "target_element_max_abs_rad": 0.023549791425466537,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.2,
+              "offset_over_std": 0.4182122001375244,
+              "target_rms_per_observation_median_rad": 0.0090837012976408,
+              "target_rms_per_observation_p95_rad": 0.011992229148745537,
+              "target_element_max_abs_rad": 0.04879619926214218,
+              "affected_feature_clip_fraction": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "r3": {
+      "cases": 20,
+      "observations": 6000,
+      "actor_sha256": "e14eb9d5fab4a3efa315c0c521614a337fe3e3019eb6cf8a1f910c0ce4aec79d",
+      "features": {
+        "pelvis_z_m": {
+          "observation_index": 0,
+          "normalizer_std": 0.035125717520713806,
+          "offsets": [
+            {
+              "offset": -0.03,
+              "offset_over_std": -0.8540750799555583,
+              "target_rms_per_observation_median_rad": 0.03250424563884735,
+              "target_rms_per_observation_p95_rad": 0.03938174247741699,
+              "target_element_max_abs_rad": 0.20658601820468903,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": -0.015,
+              "offset_over_std": -0.42703753997777916,
+              "target_rms_per_observation_median_rad": 0.016176506876945496,
+              "target_rms_per_observation_p95_rad": 0.019769463688135147,
+              "target_element_max_abs_rad": 0.106040358543396,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.015,
+              "offset_over_std": 0.42703753997777916,
+              "target_rms_per_observation_median_rad": 0.01611809805035591,
+              "target_rms_per_observation_p95_rad": 0.01985768787562847,
+              "target_element_max_abs_rad": 0.10477161407470703,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.03,
+              "offset_over_std": 0.8540750799555583,
+              "target_rms_per_observation_median_rad": 0.03209248185157776,
+              "target_rms_per_observation_p95_rad": 0.03971489891409874,
+              "target_element_max_abs_rad": 0.20873403549194336,
+              "affected_feature_clip_fraction": 0.0
+            }
+          ]
+        },
+        "world_vx_m_s": {
+          "observation_index": 7,
+          "normalizer_std": 0.5494817495346069,
+          "offsets": [
+            {
+              "offset": -0.2,
+              "offset_over_std": -0.36397933174194314,
+              "target_rms_per_observation_median_rad": 0.008947500959038734,
+              "target_rms_per_observation_p95_rad": 0.014537783339619637,
+              "target_element_max_abs_rad": 0.06579458713531494,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": -0.1,
+              "offset_over_std": -0.18198966587097157,
+              "target_rms_per_observation_median_rad": 0.00449172779917717,
+              "target_rms_per_observation_p95_rad": 0.007239114958792925,
+              "target_element_max_abs_rad": 0.0337071418762207,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.1,
+              "offset_over_std": 0.18198966587097157,
+              "target_rms_per_observation_median_rad": 0.004526971839368343,
+              "target_rms_per_observation_p95_rad": 0.007221295963972807,
+              "target_element_max_abs_rad": 0.03298640251159668,
+              "affected_feature_clip_fraction": 0.0
+            },
+            {
+              "offset": 0.2,
+              "offset_over_std": 0.36397933174194314,
+              "target_rms_per_observation_median_rad": 0.009073963388800621,
+              "target_rms_per_observation_p95_rad": 0.014427406713366508,
+              "target_element_max_abs_rad": 0.06559085845947266,
+              "affected_feature_clip_fraction": 0.0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "cuda_initialized": false
+}
